@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshMart - Online Grocery Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="toast.css">
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo" onclick="showPage('home-page')">
+                    <i class="fas fa-shopping-basket"></i>
+                    FreshMart
+                </div>
+                <div class="location-selector" onclick="showLocationModal()">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="current-location">Select Location</span>
+                </div>
+                <div class="user-actions">
+                    <a href="#" onclick="showPage('login-page'); return false;"><i class="fas fa-user"></i></a>
+                    <a href="#" onclick="showPage('cart-page'); return false;">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">3</span>
+                    </a>
+                </div>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search for products..." oninput="handleSearch(this.value)">
+                <button onclick="clearSearch()"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#" class="active" onclick="showPage('home-page'); return false;">Home</a></li>
+                <li><a href="#" onclick="showPage('fresh-page'); return false;">Fresh</a></li>
+                <li><a href="#" onclick="showPage('foods-page'); return false;">Foods</a></li>
+                <li><a href="#" onclick="showPage('grocery-page'); return false;">Grocery</a></li>
+                <li><a href="#" onclick="showPage('services-page'); return false;">Services</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Home Page -->
+        <div id="home-page" class="page active">
+            <!-- Promotion Banner -->
+            <div class="promo-banner">
+                <h2>Add Shop & Win ₹5100*</h2>
+                <p>*Terms and Conditions apply</p>
+            </div>
+
+            <!-- Categories Section -->
+            <h2 class="section-title">Shop by Categories</h2>
+            <div class="categories">
+                <div class="category-card" onclick="showPage('fresh-page')">
+                    <div class="category-img">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="category-name">Fresh</div>
+                </div>
+                <div class="category-card" onclick="showPage('foods-page')">
+                    <div class="category-img">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="category-name">Foods</div>
+                </div>
+                <div class="category-card" onclick="showPage('grocery-page')">
+                    <div class="category-img">
+                        <i class="fas fa-shopping-basket"></i>
+                    </div>
+                    <div class="category-name">Grocery</div>
+                </div>
+                <div class="category-card" onclick="showPage('services-page')">
+                    <div class="category-img">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <div class="category-name">Services</div>
+                </div>
+            </div>
+
+            <!-- Top Products Section -->
+            <h2 class="section-title">Top Products for You</h2>
+            <div class="products-grid">
+                <div class="product-card" onclick="showProduct('apple')">
+                    <div class="product-img">
+                        <i class="fas fa-apple-alt"></i>
+                        <span class="new-badge">New</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Apple</div>
+                        <div class="product-price">₹120/kg</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('Apple', 120, 'kg')"><i
+                                class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showProduct('carrot')">
+                    <div class="product-img">
+                        <i class="fas fa-carrot"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Carrot</div>
+                        <div class="product-price">₹40/kg</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('Carrot', 40, 'kg')"><i
+                                class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showProduct('bread')">
+                    <div class="product-img">
+                        <i class="fas fa-bread-slice"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Bread</div>
+                        <div class="product-price">₹35/unit</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('Bread', 35, 'unit')"><i
+                                class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showProduct('cheese')">
+                    <div class="product-img">
+                        <i class="fas fa-cheese"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Cheese</div>
+                        <div class="product-price">₹180/500g</div>
+                        <button class="add-to-cart"
+                            onclick="event.stopPropagation(); addToCart('Cheese', 180, '500g')"><i
+                                class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showProduct('milk')">
+                    <div class="product-img">
+                        <i class="fas fa-wine-bottle"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Milk</div>
+                        <div class="product-price">₹60/liter</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('Milk', 60, 'liter')"><i
+                                class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- More Products Section -->
+            <h2 class="section-title">Fresh Arrivals</h2>
+            <div class="products-grid">
+                <div class="product-card" onclick="showProduct('bell-pepper')">
+                    <div class="product-img">
+                        <i class="fas fa-pepper-hot"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Bell Pepper</div>
+                        <div class="product-price">₹70/kg</div>
+                        <button class="add-to-cart"
+                            onclick="event.stopPropagation(); addToCart('Bell Pepper', 70, 'kg')"><i
+                                class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showProduct('eggs')">
+                    <div class="product-img">
+                        <i class="fas fa-egg"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Eggs</div>
+                        <div class="product-price">₹80/dozen</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('Eggs', 80, 'dozen')"><i
+                                class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showProduct('fish')">
+                    <div class="product-img">
+                        <i class="fas fa-fish"></i>
+                        <span class="new-badge">New</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Fresh Fish</div>
+                        <div class="product-price">₹250/kg</div>
+                        <button class="add-to-cart"
+                            onclick="event.stopPropagation(); addToCart('Fresh Fish', 250, 'kg')"><i
+                                class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showProduct('ice-cream')">
+                    <div class="product-img">
+                        <i class="fas fa-ice-cream"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Ice Cream</div>
+                        <div class="product-price">₹150/tub</div>
+                        <button class="add-to-cart"
+                            onclick="event.stopPropagation(); addToCart('Ice Cream', 150, 'tub')"><i
+                                class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showProduct('cookies')">
+                    <div class="product-img">
+                        <i class="fas fa-cookie"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Cookies</div>
+                        <div class="product-price">₹85/pack</div>
+                        <button class="add-to-cart"
+                            onclick="event.stopPropagation(); addToCart('Cookies', 85, 'pack')"><i
+                                class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fresh Category Page -->
+        <div id="fresh-page" class="page">
+            <div class="category-header">
+                <button class="back-button" onclick="showPage('home-page')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2 class="section-title">Fresh Vegetables & Fruits</h2>
+            </div>
+
+            <div class="vendor-list" onclick="showVendor('shri-govind')">
+                <div class="vendor-header">
+                    <div class="vendor-name">Shri Govind Fresh Vegetables</div>
+                    <div class="vendor-info">
+                        <span><i class="fas fa-map-marker-alt"></i> 1 KM</span>
+                        <span><i class="fas fa-star"></i> ★5.0 (1)</span>
+                    </div>
+                </div>
+                <div class="vendor-address">
+                    <i class="fas fa-map-pin"></i> Shop No-39 Sec, 16bB, 2, Greater Noida W...
+                </div>
+            </div>
+
+            <div class="vendor-list" onclick="showVendor('muskaan')">
+                <div class="vendor-header">
+                    <div class="vendor-name">Muskaan Vegetable And Fruits</div>
+                    <div class="vendor-info">
+                        <span><i class="fas fa-map-marker-alt"></i> 1 KM</span>
+                        <span><i class="fas fa-star"></i> ★5.0 (3)</span>
+                    </div>
+                </div>
+                <div class="vendor-address">
+                    <i class="fas fa-map-pin"></i> B2, Haibatpur, Shahberi, Ghaziabad, Uttar...
+                </div>
+            </div>
+
+            <div class="vendor-list" onclick="showVendor('green-fresh')">
+                <div class="vendor-header">
+                    <div class="vendor-name">Green Fresh Vegetable Market</div>
+                    <div class="vendor-info">
+                        <span><i class="fas fa-map-marker-alt"></i> 2 KM</span>
+                        <span><i class="fas fa-star"></i> ★3.9 (116)</span>
+                    </div>
+                </div>
+                <div class="vendor-address">
+                    <i class="fas fa-map-pin"></i> shop 20, Alg Park Avenue Tower-1, 21,...
+                </div>
+            </div>
+
+            <h2 class="section-title">Fresh Products</h2>
+            <div class="products-grid">
+                <div class="product-card" onclick="showProduct('potato')">
+                    <div class="product-img">
+                        <i class="fas fa-potato"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Potato</div>
+                        <div class="product-price">₹25/kg</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('Potato', 25, 'kg')"><i
+                                class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showProduct('onion')">
+                    <div class="product-img">
+                        <i class="fas fa-onion"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Onion</div>
+                        <div class="product-price">₹30/kg</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('Onion', 30, 'kg')"><i
+                                class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showProduct('tomato')">
+                    <div class="product-img">
+                        <i class="fas fa-tomato"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Tomato</div>
+                        <div class="product-price">₹40/kg</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('Tomato', 40, 'kg')"><i
+                                class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showProduct('cucumber')">
+                    <div class="product-img">
+                        <i class="fas fa-cucumber"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Cucumber</div>
+                        <div class="product-price">₹35/kg</div>
+                        <button class="add-to-cart"
+                            onclick="event.stopPropagation(); addToCart('Cucumber', 35, 'kg')"><i
+                                class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showProduct('capsicum')">
+                    <div class="product-img">
+                        <i class="fas fa-pepper-hot"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Capsicum</div>
+                        <div class="product-price">₹60/kg</div>
+                        <button class="add-to-cart"
+                            onclick="event.stopPropagation(); addToCart('Capsicum', 60, 'kg')"><i
+                                class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Foods Category Page -->
+        <div id="foods-page" class="page">
+            <div class="category-header">
+                <button class="back-button" onclick="showPage('home-page')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2 class="section-title">Foods & Snacks</h2>
+            </div>
+
+            <div class="vendor-list" onclick="showVendor('delicious-foods')">
+                <div class="vendor-header">
+                    <div class="vendor-name">Delicious Foods</div>
+                    <div class="vendor-info">
+                        <span><i class="fas fa-map-marker-alt"></i> 0.5 KM</span>
+                        <span><i class="fas fa-star"></i> ★4.5 (89)</span>
+                    </div>
+                </div>
+                <div class="vendor-address">
+                    <i class="fas fa-map-pin"></i> Shop 25, Sector 18, Noida, Uttar Pradesh...
+                </div>
+            </div>
+
+            <h2 class="section-title">Food Products</h2>
+            <div class="products-grid">
+                <div class="product-card" onclick="showProduct('pasta')">
+                    <div class="product-img">
+                        <i class="fas fa-pasta"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Pasta</div>
+                        <div class="product-price">₹80/500g</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('Pasta', 80, '500g')"><i
+                                class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showProduct('noodles')">
+                    <div class="product-img">
+                        <i class="fas fa-noodles"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Noodles</div>
+                        <div class="product-price">₹50/pack</div>
+                        <button class="add-to-cart"
+                            onclick="event.stopPropagation(); addToCart('Noodles', 50, 'pack')"><i
+                                class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showProduct('biscuits')">
+                    <div class="product-img">
+                        <i class="fas fa-cookie"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Biscuits</div>
+                        <div class="product-price">₹30/pack</div>
+                        <button class="add-to-cart"
+                            onclick="event.stopPropagation(); addToCart('Biscuits', 30, 'pack')"><i
+                                class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showProduct('chips')">
+                    <div class="product-img">
+                        <i class="fas fa-chips"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Chips</div>
+                        <div class="product-price">₹20/pack</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('Chips', 20, 'pack')"><i
+                                class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grocery Category Page -->
+        <div id="grocery-page" class="page">
+            <div class="category-header">
+                <button class="back-button" onclick="showPage('home-page')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2 class="section-title">Grocery Items</h2>
+            </div>
+
+            <div class="vendor-list" onclick="showVendor('super-grocery')">
+                <div class="vendor-header">
+                    <div class="vendor-name">Super Grocery Store</div>
+                    <div class="vendor-info">
+                        <span><i class="fas fa-map-marker-alt"></i> 1.2 KM</span>
+                        <span><i class="fas fa-star"></i> ★4.2 (156)</span>
+                    </div>
+                </div>
+                <div class="vendor-address">
+                    <i class="fas fa-map-pin"></i> D-123, Sector 12, Noida, Uttar Pradesh...
+                </div>
+            </div>
+
+            <h2 class="section-title">Grocery Products</h2>
+            <div class="products-grid">
+                <div class="product-card" onclick="showProduct('atta')">
+                    <div class="product-img">
+                        <i class="fas fa-wheat"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Wheat Flour</div>
+                        <div class="product-price">₹300/10kg</div>
+                        <button class="add-to-cart"
+                            onclick="event.stopPropagation(); addToCart('Wheat Flour', 300, '10kg')"><i
+                                class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showProduct('rice')">
+                    <div class="product-img">
+                        <i class="fas fa-rice"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Basmati Rice</div>
+                        <div class="product-price">₹120/kg</div>
+                        <button class="add-to-cart"
+                            onclick="event.stopPropagation(); addToCart('Basmati Rice', 120, 'kg')"><i
+                                class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showProduct('oil')">
+                    <div class="product-img">
+                        <i class="fas fa-oil"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Cooking Oil</div>
+                        <div class="product-price">₹180/liter</div>
+                        <button class="add-to-cart"
+                            onclick="event.stopPropagation(); addToCart('Cooking Oil', 180, 'liter')"><i
+                                class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showProduct('sugar')">
+                    <div class="product-img">
+                        <i class="fas fa-sugar"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Sugar</div>
+                        <div class="product-price">₹45/kg</div>
+                        <div class="product-price">₹45/kg</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('Sugar', 45, 'kg')"><i
+                                class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Category Page -->
+        <div id="services-page" class="page">
+            <div class="category-header">
+                <button class="back-button" onclick="showPage('home-page')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2 class="section-title">Services</h2>
+            </div>
+
+            <div class="categories">
+                <div class="category-card" onclick="showService('home-services')">
+                    <div class="category-img">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="category-name">Home Services</div>
+                </div>
+                <div class="category-card" onclick="showService('food-delivery')">
+                    <div class="category-img">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="category-name">Food Delivery</div>
+                </div>
+                <div class="category-card" onclick="showService('medicine-delivery')">
+                    <div class="category-img">
+                        <i class="fas fa-prescription-bottle"></i>
+                    </div>
+                    <div class="category-name">Medicine Delivery</div>
+                </div>
+                <div class="category-card" onclick="showService('premium-services')">
+                    <div class="category-img">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <div class="category-name">Premium Services</div>
+                </div>
+            </div>
+
+            <div class="vendor-list" onclick="showService('home-solutions')">
+                <div class="vendor-header">
+                    <div class="vendor-name">Home Solutions</div>
+                    <div class="vendor-info">
+                        <span><i class="fas fa-map-marker-alt"></i> 2 KM</span>
+                        <span><i class="fas fa-star"></i> ★4.8 (203)</span>
+                    </div>
+                </div>
+                <div class="vendor-address">
+                    <i class="fas fa-map-pin"></i> F-45, Sector 18, Noida, Uttar Pradesh...
+                </div>
+                <div class="vendor-services">
+                    <h3>Services Offered:</h3>
+                    <ul>
+                        <li>Plumbing</li>
+                        <li>Electrical</li>
+                        <li>Cleaning</li>
+                        <li>Appliance Repair</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Page -->
+        <div id="login-page" class="page">
+            <div class="login-container">
+                <h2 class="login-title">Login / Sign Up</h2>
+
+                <div class="form-group">
+                    <label for="mobile">Mobile Number</label>
+                    <div style="display: flex;">
+                        <select class="form-control" style="width: 80px; margin-right: 10px;">
+                            <option>+91</option>
+                            <option>+1</option>
+                            <option>+44</option>
+                        </select>
+                        <input type="tel" class="form-control" id="mobile" placeholder="Enter Mobile Number">
+                    </div>
+                </div>
+
+                <button class="btn" onclick="requestOTP()">Get OTP</button>
+
+                <div class="terms">
+                    By clicking, I accept the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a>.
+                </div>
+
+                <div class="skip-login">
+                    <a href="#" onclick="showPage('home-page'); return false;"><i class="fas fa-arrow-right"></i>
+                        Skip</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Page -->
+        <div id="cart-page" class="page">
+            <h2 class="section-title">Your Shopping Cart</h2>
+
+            <div class="cart-container">
+                <div class="cart-items">
+                    <div class="cart-item">
+                        <div class="cart-item-image">
+                            <i class="fas fa-apple-alt"></i>
+                        </div>
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">Apple</div>
+                            <div class="cart-item-price">₹120/kg</div>
+                            <div class="cart-item-actions">
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn"
+                                        onclick="updateCartItemQuantity('apple', -1)">-</button>
+                                    <input type="text" class="quantity-input" value="2" id="apple-quantity">
+                                    <button class="quantity-btn" onclick="updateCartItemQuantity('apple', 1)">+</button>
+                                </div>
+                                <button class="remove-item" onclick="removeCartItem('apple')">
+                                    <i class="fas fa-trash"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cart-item">
+                        <div class="cart-item-image">
+                            <i class="fas fa-carrot"></i>
+                        </div>
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">Carrot</div>
+                            <div class="cart-item-price">₹40/kg</div>
+                            <div class="cart-item-actions">
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn"
+                                        onclick="updateCartItemQuantity('carrot', -1)">-</button>
+                                    <input type="text" class="quantity-input" value="1" id="carrot-quantity">
+                                    <button class="quantity-btn"
+                                        onclick="updateCartItemQuantity('carrot', 1)">+</button>
+                                </div>
+                                <button class="remove-item" onclick="removeCartItem('carrot')">
+                                    <i class="fas fa-trash"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cart-item">
+                        <div class="cart-item-image">
+                            <i class="fas fa-bread-slice"></i>
+                        </div>
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">Bread</div>
+                            <div class="cart-item-price">₹35/unit</div>
+                            <div class="cart-item-actions">
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn"
+                                        onclick="updateCartItemQuantity('bread', -1)">-</button>
+                                    <input type="text" class="quantity-input" value="1" id="bread-quantity">
+                                    <button class="quantity-btn" onclick="updateCartItemQuantity('bread', 1)">+</button>
+                                </div>
+                                <button class="remove-item" onclick="removeCartItem('bread')">
+                                    <i class="fas fa-trash"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cart-summary">
+                    <div class="summary-title">Order Summary</div>
+                    <div class="summary-row">
+                        <span class="summary-label">Subtotal</span>
+                        <span class="summary-value" id="subtotal">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Tax (5%)</span>
+                        <span class="summary-value" id="tax">₹0</span>
+                    </div>
+                    <div class="summary-row" id="discount-row" style="display:none;">
+                        <span class="summary-label">Discount</span>
+                        <span class="summary-value" id="discount-value">-₹0</span>
+                    </div>
+                    <div class="delivery-info">
+                        <div class="summary-row">
+                            <span class="summary-label">Delivery Fee</span>
+                            <span class="summary-value" id="delivery-fee">₹40</span>
+                        </div>
+                        <div id="free-delivery-message" style="display: none; color: #4CAF50; font-size: 14px; padding: 5px 0;">
+                            🎉 Yay! You get Free Delivery
+                        </div>
+                        <div id="delivery-threshold" style="color: #666; font-size: 14px; padding: 5px 0;">
+                            Add items worth ₹300 or more for free delivery
+                        </div>
+                    </div>
+                    <div class="total-row">
+                        <span>Total</span>
+                        <span id="total">₹0</span>
+                    </div>
+                    <div class="discount-input">
+                        <input type="text" id="discount-code" placeholder="Discount code">
+                        <button onclick="applyDiscount()">Apply</button>
+                    </div>
+                    <button class="checkout-btn" onclick="checkout()">Checkout</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vendor Detail Page -->
+        <div id="vendor-page" class="page">
+            <div class="category-header">
+                <button class="back-button" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2 class="section-title" id="vendor-page-title">Vendor Details</h2>
+            </div>
+
+            <div class="vendor-detail">
+                <div class="vendor-profile">
+                    <div class="vendor-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="vendor-details">
+                        <h2 id="vendor-name">Vendor Name</h2>
+                        <p id="vendor-category">Fresh Vegetables</p>
+                    </div>
+                </div>
+
+                <div class="vendor-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="vendor-rating">★5.0</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="vendor-reviews">128</div>
+                        <div class="stat-label">Reviews</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="vendor-distance">1.2 KM</div>
+                        <div class="stat-label">Distance</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="vendor-delivery">30 min</div>
+                        <div class="stat-label">Avg. Delivery</div>
+                    </div>
+                </div>
+
+                <div class="section-title">About</div>
+                <p id="vendor-about">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+                    incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+                    ullamco laboris.</p>
+
+                <div class="section-title">Address</div>
+                <p id="vendor-address"><i class="fas fa-map-marker-alt"></i> Shop No-39 Sec, 16bB, 2, Greater Noida
+                    West, Uttar Pradesh</p>
+
+                <div class="section-title">Products</div>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <i class="fas fa-potato"></i>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Potato</div>
+                            <div class="product-price">₹25/kg</div>
+                            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">
+                            <i class="fas fa-onion"></i>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Onion</div>
+                            <div class="product-price">₹30/kg</div>
+                            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">
+                            <i class="fas fa-tomato"></i>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Tomato</div>
+                            <div class="product-price">₹40/kg</div>
+                            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Service Detail Page -->
+        <div id="service-page" class="page">
+            <div class="category-header">
+                <button class="back-button" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2 class="section-title" id="service-page-title">Service Details</h2>
+            </div>
+
+            <div class="service-detail">
+                <div class="service-header">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="service-info">
+                        <h2 id="service-name">Home Solutions</h2>
+                        <p id="service-category">Home Services</p>
+                    </div>
+                </div>
+
+                <div class="section-title">Service Overview</div>
+                <p id="service-description">We provide comprehensive home services including plumbing, electrical work,
+                    cleaning, and appliance repair. Our trained professionals ensure quality service with quick response
+                    times.</p>
+
+                <div class="section-title">Key Features</div>
+                <div class="service-features">
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="feature-text">Quick Response Time</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="feature-text">Verified Professionals</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="feature-text">Service Guarantee</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <div class="feature-text">Transparent Pricing</div>
+                    </div>
+                </div>
+
+                <div class="section-title">Pricing</div>
+                <div class="vendor-stats">
+                    <div class="stat-card">
+                        <div class="stat-value">₹299</div>
+                        <div class="stat-label">Basic Service</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">₹499</div>
+                        <div class="stat-label">Standard Service</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">₹799</div>
+                        <div class="stat-label">Premium Service</div>
+                    </div>
+                </div>
+
+                <div class="section-title">How It Works</div>
+                <ol>
+                    <li>Select the service you need</li>
+                    <li>Choose a time slot</li>
+                    <li>Our professional will arrive at your doorstep</li>
+                    <li>Get your service completed</li>
+                    <li>Make payment securely</li>
+                </ol>
+
+                <button class="checkout-btn">Book Service Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Location Modal -->
+    <div class="modal-overlay" id="location-modal">
+        <div class="location-modal">
+            <div class="modal-header">
+                <h2>Choose Your Location</h2>
+                <button class="modal-close" onclick="closeLocationModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="location-option" onclick="detectLocation()">
+                    <div class="location-icon">
+                        <i class="fas fa-location-arrow"></i>
+                    </div>
+                    <div class="location-details">
+                        <h3>Use Current Location</h3>
+                        <p>Get accurate delivery options based on your current location</p>
+                    </div>
+                </div>
+
+                <div class="location-option" onclick="showLocationSearch()">
+                    <div class="location-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="location-details">
+                        <h3>Search for Location</h3>
+                        <p>Enter your address or area name</p>
+                    </div>
+                </div>
+
+                <div class="location-search" id="location-search" style="display: none;">
+                    <input type="text" placeholder="Enter your area or address" id="location-input">
+                    <button class="btn" onclick="selectSearchedLocation()"
+                        style="margin-top: 10px; padding: 10px;">Search</button>
+                </div>
+
+                <div class="saved-locations">
+                    <h3>Saved Locations</h3>
+                    <div class="saved-location" onclick="selectLocation('Home', 'Ajnara Homes Tower-K, B...')">
+                        <i class="fas fa-home"></i>
+                        <span>Home - Ajnara Homes Tower-K, B...</span>
+                    </div>
+                    <div class="saved-location" onclick="selectLocation('Work', 'Sector 62, Noida')">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Work - Sector 62, Noida</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" onclick="showPage('home-page'); return false;">Home</a></li>
+                        <li><a href="#" onclick="showPage('fresh-page'); return false;">Fresh</a></li>
+                        <li><a href="#" onclick="showPage('grocery-page'); return false;">Grocery</a></li>
+                        <li><a href="#" onclick="showPage('login-page'); return false;">My Account</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> <span id="footer-location">Select Location</span></li>
+                        <li><i class="fas fa-phone"></i> +91 9876543210</li>
+                        <li><i class="fas fa-envelope"></i> support@freshmart.com</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Follow Us</3>
+                        <ul>
+                            <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                            <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                            <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                            <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                        </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span id="footer-location" style="margin-right: 20px;"></span>
+                <p style="display:inline">&copy; 2023 FreshMart Grocery. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+    
+    <script src="script.js"> </script>
+</body>
+</html>
